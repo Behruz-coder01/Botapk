@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Mini Ilovam</title>
+    <!-- Telegram Web App SDK ulanishi -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            /* Telegram mavzusiga moslashuvchi ranglar */
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Salom, <span id="user-name">Mehmon</span>!</h1>
+    <p>Bu sizning birinchi Telegram Mini Ilovangiz.</p>
+    <button onclick="closeApp()">Ilovani yopish</button>
+
+    <script>
+        // Telegram WebApp obyektini ishga tushirish
+        const tg = window.Telegram.WebApp;
+        tg.ready(); // Ilova yuklanganini bildirish
+        tg.expand(); // Ilovani to'liq ekranga yoyish
+
+        // Foydalanuvchi ma'lumotlarini olish
+        const user = tg.initDataUnsafe?.user;
+        if (user) {
+            document.getElementById('user-name').innerText = user.first_name;
+        }
+
+        function closeApp() {
+            tg.close(); // Ilovani yopish
+        }
+    </script>
+</body>
+</html>
